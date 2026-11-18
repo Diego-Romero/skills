@@ -6,7 +6,7 @@ Runs Matt Pocock's independent Standards and Spec reviewers first, then the proj
 
 In the normal full lifecycle it creates/reuses the task PR and follows the project's reviewer triggers. Confirmed high/medium findings within approved scope are repaired, verified, committed and pushed by the main agent after it announces the batch. Reviewers stay read-only. Review-only requests return findings without automatically editing or publishing.
 
-This is an authored draft with no live reviewer/PR repair run yet. It is not included in the plugin's shipping list.
+This authored draft is being trialed in a local task review. A complete hosted PR/repair cycle and end-to-end lifecycle remain unverified. It is not included in the plugin's shipping list.
 
 ## When to reach for it
 
@@ -22,6 +22,8 @@ Invoke it explicitly for a branch, PR or working-tree review, or let task-driver
 
 **Why commit before review?** Matt and many local tools review committed revisions. Create a reviewable local task commit for the baseline, handle its accepted findings, then push/create or reuse the PR for the project review. A local review-only request can use a complete immutable patch instead. Neither path authorizes merge.
 
+**What if a review tool cannot take the full spec?** Keep the full approved spec for the baseline Spec reviewer. Derive a focused tool brief with traceable requirements, decisions and essential project constraints, then check the complete payload against the tool's recommended budget and hard limit before launching. The brief does not replace the spec; disclose omitted or inaccessible requirements and the tool's actual coverage. See [review briefs](../code-review/references/review-brief.md).
+
 **Does every finding get fixed?** Every finding gets an evidence-backed disposition. Confirmed high/medium in-scope defects are repaired automatically within the agreed lifecycle. Incorrect findings receive reasoning, advisory improvements do not expand scope automatically, and changes to scope or consequential design return to the user.
 
 **Does it reply to reviewers or resolve threads?** Only within the selected authorized workflow. Otherwise it returns drafts. Code fixed, push succeeded, reply posted, thread resolved and human approval received are distinct states. See [PR feedback coordination](../code-review/references/pr-feedback.md).
@@ -34,6 +36,7 @@ Invoke it explicitly for a branch, PR or working-tree review, or let task-driver
 
 - It identifies the selected review procedure and actually completed review range rather than assuming a tool launch or silence means success.
 - It includes all intended changes and passes usable spec/standards context to independent reviewers.
+- It validates tool input limits before launch and records the derived brief's source, size, access and coverage without replacing the canonical spec.
 - It retains raw reports, source identities and a disposition for every finding.
 - It verifies and pushes authorized high/medium repairs without repeated batch approvals, while surfacing scope/design decisions.
 - It rechecks changed evidence and reports pending human, CI and reviewer requirements accurately.

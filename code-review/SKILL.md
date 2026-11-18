@@ -40,6 +40,8 @@ For the normal full lifecycle, verify the intended changes and create a reviewab
 
 Give each reviewer the exact target, approved spec and applicable standards through its supported inputs. Pass focused paths and revision references rather than the implementation transcript. Ensure a reviewer can actually read those paths: a local ignored spec is not automatically present in a separate checkout or hosted service. Use an authorized supported context input or disclose the missing coverage.
 
+Before launching a tool reviewer, discover its recommended input budget, hard limits and input semantics. When it needs concise context, follow [review briefs](references/review-brief.md) to derive a focused brief from the exact approved spec and preflight the complete payload, including essential project constraints and tool-added context. Keep the canonical spec intact and available to the baseline Spec reviewer; the brief is a tool input, not another spec. Record what the tool actually received and any reduced coverage rather than claiming a short brief is an exhaustive spec review.
+
 ## Stage 1: Matt Standards and Spec review
 
 Read and follow the unchanged [Matt code-review procedure](references/mattpocock/code-review.md). These are bundled reference instructions, not another registered skill. Do not recursively invoke an unqualified `code-review` command, which could resolve to this coordinator or a built-in skill.
@@ -82,7 +84,7 @@ Apply a project-defined round/timeout policy when one exists, reporting unresolv
 
 ## Record and return
 
-Keep review evidence in the caller's artifact directory, normally `<main checkout>/.plans/<TASK>/reviews/`, outside disposable worktrees. Record the selected route, spec/base/head or patch hash, reviewer identities, source request/run/thread IDs, raw reports, coverage, finding validity/severity/dispositions, repair revisions, verification and next action. Resume from these identifiers and current remote state rather than issuing duplicate requests or resetting authorization on a new session.
+Keep review evidence in the caller's artifact directory, normally `<main checkout>/.plans/<TASK>/reviews/`, outside disposable worktrees. Record the selected route, spec/base/head or patch hash, reviewer identities, source request/run/thread IDs, any derived brief and its source revision/hash, input limits/measured size/access/coverage, raw reports, finding validity/severity/dispositions, repair revisions, verification and next action. Resume from these identifiers and current remote state rather than issuing duplicate requests or resetting authorization on a new session.
 
 Return observations to the driver, which owns progress and workflow events under the [ledger contract](../task-driver/references/ledger.md). Record the baseline and project stages separately within review, with reviewer dispatch/completion, explicit waits, repair visits, outcomes and evidence pointers. Runtime usage/cost come from actual source data; unsupported local-tool or hosted usage stays unknown. Independent review workers return reports, not concurrent writes to the driver's ledger. When invoked standalone, the calling main agent owns these responsibilities.
 
@@ -90,4 +92,4 @@ Finish when Matt's baseline and any configured project/user review have complete
 
 ## Origin and readiness
 
-Matt's baseline procedure and license are bundled unchanged with hashes in [source.json](references/mattpocock/source.json). The [process basis](references/process-basis.md) identifies our adaptations, informed by a project review-process investigation retained in local design-run evidence. This skill is an authored draft, not yet shipped or exercised against a live reviewer/PR repair loop.
+Matt's baseline procedure and license are bundled unchanged with hashes in [source.json](references/mattpocock/source.json). The [process basis](references/process-basis.md) identifies our adaptations, informed by project-review investigations and a local task pilot retained in design-run evidence. This skill remains an authored draft; local trial evidence does not establish a completed hosted PR/repair cycle or end-to-end lifecycle, and it is not yet shipped.
