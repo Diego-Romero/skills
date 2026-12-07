@@ -38,10 +38,10 @@ Turn an architectural decision you've made into a short record of what you chose
 These skills are maintained here and are not yet in the plugin shipping list. Use one personal development installation route:
 
 ```bash
-bash scripts/link-skills.sh task-driver task-retro setup-factory optimize-for-agents record-adr
+bash scripts/link-skills.sh task-driver code-review task-retro setup-factory optimize-for-agents record-adr
 ```
 
-This creates personal symlinks for Codex and Claude without overwriting existing installations. Resolve reported collisions first. The driver resolves its sibling code-review directly from this source; leave the registered command to the consuming repository when it already owns one. In a repo without that command, code-review can also be linked explicitly. Verify actual discovery in your harness after linking.
+This creates personal symlinks for Codex and Claude without overwriting existing installations. Resolve reported collisions first. All Factory coordinators resolve to this collection. Use the qualified collection command reported by the harness, such as `$diego-romero-skills:code-review` in Codex. Keep repository-specific review adapters and branch/comment helpers in their project; remove superseded coordinator copies only when authorized and after verifying discovery. Verify actual discovery in your harness after linking.
 
 - [`setup-factory`](setup-factory/SKILL.md): agree repository context, architecture/testing pointers, review/delivery choices and ignored local records. [Guide](docs/setup-factory.md).
 - [`task-driver`](task-driver/SKILL.md): drive tasks and epics through one approved adaptive spec, same-chat sequential execution, review and authorized delivery. [Guide](docs/task-driver.md).
