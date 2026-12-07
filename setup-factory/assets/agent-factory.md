@@ -2,6 +2,10 @@
 
 Status: draft. Replace the prompts below with discovered facts and maintainer-agreed choices. Unresolved proposals grant no new authority.
 
+## Activation
+
+This profile applies only after the user invokes a Factory skill, or an explicitly invoked skill deliberately delegates the corresponding Factory stage. The invoked skill resolves `<repository-root>/factory/agent-factory.md` directly. Repository presence, root working directory and discovery links do not activate it. General project instructions and forge controls still apply; this profile does not govern other agents' sessions or authorize additional lifecycle stages.
+
 ## Context sources
 
 - Requirements and discussions: <locations and supported access routes>.

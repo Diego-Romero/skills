@@ -9,6 +9,8 @@ metadata:
 
 <!-- Adapted from mattpocock/skills (MIT), revision 5863806dd4e15c63174bee4e7515a4256792ecfa. Project routing, PR coordination, triage and repair integration are documented in references/process-basis.md. -->
 
+Use this procedure only when the user selects this skill or an explicitly invoked workflow delegates this review stage. A generic review request or the repository having a Factory profile does not select this coordinator. Standalone invocation opts into review only, not the task-driver lifecycle.
+
 Coordinate two ordered review stages: **first Matt Pocock's Standards/Spec review, then the project's and user's specified review process**. The baseline still runs when a project route exists. If none is defined, the baseline is the review; do not invent an additional stage. Preserve the approved spec as the task's behavioral authority and the repository's applicable coding standards. Reviewers inspect independently and report findings; the main implementation agent owns accepted repairs.
 
 ## Establish scope and discover the process

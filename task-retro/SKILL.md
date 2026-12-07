@@ -9,6 +9,8 @@ metadata:
 
 <!-- Adapted from mattpocock/skills (MIT), revision 5863806dd4e15c63174bee4e7515a4256792ecfa. Post-delivery timing, run/ledger integration and verified cleanup are local additions documented in references/process-basis.md. -->
 
+Use this skill only for an already activated task-driver run or an explicit retrospective request. A generic completed task or merged PR does not activate Factory or require this retro.
+
 Task-driver enters this step once after **all planned deliveries are merged and combined spec verification is complete**. It runs the final retrospective automatically, then cleans up safely. Honor an explicit analysis skip; retain the factual delivery report and cleanup either way. There is no per-ticket retrospective or pre-merge choice. The driver owns review, required approvals and authorized integration before this handoff.
 
 ## Establish scope and retain evidence
