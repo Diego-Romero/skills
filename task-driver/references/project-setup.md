@@ -1,0 +1,35 @@
+# Project setup and preflight
+
+Run this at the start of a task or when resuming it. Read existing task progress and the repository's setup pointers before asking the user to configure anything. Treat the linked project policies and current user choices as the setup contract.
+
+## Resolve the project profile
+
+Read `factory/agent-factory.md` when present, alongside root and scoped `AGENTS.md` instructions. It records repository operating choices, not portable tool/model defaults; a draft records proposals, not new permissions. Keep task-local plans and measurements under the ignored `<main checkout>/factory/work/<TASK>/` root, separate from shared policy.
+
+Find the documented sources for:
+
+- Ticketing system, project/workspace, how to read a ticket and its comments, permitted operations and supported access fallbacks.
+- Main checkout, base branch, worktree conventions, runtime/dependency setup and checks needed for the requested endpoint.
+- Canonical spec and artifact locations, browser preview and approval/publishing rules.
+- Review entry point, additional reviewers/tools, triggers and completion requirements.
+- User-selected model/provider/reasoning settings, requested scope and existing applicable authorization.
+
+Read the actual policies behind those pointers. Do not ask the user to restate a documented default or a choice already recorded for this run. Do not invent a model, connector, installation or team-wide convention.
+
+## Complete missing repository setup with the user
+
+When the project profile is absent or inconsistent, inspect the existing guides and configuration first. For authorized repository setup, follow the sibling [setup-factory skill](../../setup-factory/SKILL.md); reuse a complete Factory file instead of running setup on every task. Present the discovered choices, unresolved decisions and access gaps to the maintainer; agree only what is missing. Capture agreed shared conventions in the repository's setup guide and put a direct task-start pointer in root AGENTS.md, following its layout and size rules. Keep account credentials and personal settings in their existing local homes.
+
+An existing complete profile needs no new setup interview. Resolve conflicting permission statements through their owning policy and applicable user authorization; do not silently expand access. A profile is configured when its choices are recorded, and access is verified only when the relevant read-only operation succeeds.
+
+## Verify only what this task needs
+
+Discover the relevant tools supported by the current harness. Use the first useful read-only operation as the connection check: fetching the actual ticket and comments can establish tracker access and gather context at once. Check CLI authentication or runtime versions when the next phase needs them. A planning-only task does not require a running local stack or an installed optional reviewer.
+
+Distinguish ready, unavailable, authentication-required, unverified and not-needed. Report the observed result; configuration alone is not proof of access. Try documented, authorized fallbacks before asking for pasted material. Do not install tools, change accounts/settings or broaden permissions without applicable authorization. Ask only for a missing decision or access step that affects the next action, while continuing independent work.
+
+## Retain the setup and reuse it
+
+Keep a short Setup section in [task progress](progress.md): policy source paths, chosen access/review route, relevant workspace/harness identity, verification evidence and unresolved gaps. Keep credentials out; leave unobservable metadata unknown rather than asking the user merely to fill the record. Reuse this state on resume; recheck a connection when its session/account changes or it fails, and reread policies when their relevant content changes. A new conversation does not erase prior choices or authorization.
+
+When the user corrects a recurring project convention, apply the agreed correction to its owning shared setup document and retain its pointer. Keep personal preferences in the appropriate user/local configuration. Surface conflicting policies with their sources instead of silently choosing new permissions or making the user repeat the whole setup.

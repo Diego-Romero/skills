@@ -2,6 +2,8 @@
 
 Use when a selected reviewer has input limits or benefits from focused background context. Discover the current tool's supported inputs, recommended budget and hard cap from its documentation/help, configuration or validated diagnostics. A limit observed in one tool/version is not a universal skill setting.
 
+Use the review tool and existing user/repository configuration selected by the owning workflow. Preserve model/provider, reasoning effort and review depth; do not copy another user's personal settings into the skill or silently switch reviewers. Discover which effective settings the selected tool will actually use and retain them as evidence when observable.
+
 ## Keep the approved spec authoritative
 
 Retain the canonical approved spec and its revision/hash. Give the baseline Spec reviewer the full approved content through an accessible snapshot or supported input. A concise tool brief is a derived view for that reviewer, not a new spec or a change to accepted behavior.
@@ -22,22 +24,30 @@ Save the exact input in the durable review bundle. Record the tool/version, inpu
 
 Reuse the brief for subsequent rounds while its source and scope remain valid. Refresh it when approved requirements, relevant decisions or review focus change; reconcile target revisions for every invocation. Record actual preparation/rejection/retry events for the ledger, distinguishing local validation failures from launched tool reviews. Do not attribute token use or savings without runtime evidence.
 
+## Keep the actual review range manageable
+
+If the candidate PR or selected comparison is too broad for effective review, divide it into coherent behavior changes with the required tests, contracts and dependency order preserved. Update the execution breakdown and delivery boundaries; do not equate several small commits with several small review ranges. Review each agreed range through the configured process, retain its exact base/head and requirement coverage, and verify the combined behavior. Keep earlier findings and deferred requirements traceable across the split. Adapt the brief to each range rather than sending the entire epic narrative to every review.
+
 ## Suggested brief contents
 
 Use only what the selected tool needs, within its budget:
 
 ```markdown
 # Task review background
+
 Source: <approved spec revision/hash; accessible reference if available>
 Target: <base/head or patch identity; can live in adjacent metadata>
 
 Goal and material acceptance criteria:
+
 - <observable requirement, with source ID/section>
 
 Decisions and constraints to preserve:
+
 - <user-approved tradeoff, security invariant, relevant project rule>
 
 Review focus and boundaries:
+
 - <changed behavior and failure modes to inspect>
 - <excluded scope, verification status, omitted requirements/access limits>
 ```

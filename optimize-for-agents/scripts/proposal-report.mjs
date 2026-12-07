@@ -161,10 +161,10 @@ function render(repo, data, offline, output) {
   const checkCards = checks.map(check => card(check.title, check.status, fields([
     ['Signal', check.signal], ['Mechanism', check.mechanism], ['Scope', check.scope], ['Command / config', check.command], ['Failure policy', check.policy], ['Budget / exceptions', check.limits], ['Rollout', check.rollout], ['Evidence / result', check.evidence]
   ]) + evidence(check.examples, false))).join('');
-  guide = guide.replace('<!-- REPO_TESTING_OVERVIEW -->', testingCi ? fields([
+  guide = guide.replace('<!-- REPO_TESTING_OVERVIEW -->', () => testingCi ? fields([
     ['Audit status', testingCi.status ?? 'Not inspected'], ['Suites', (testingCi.suites ?? []).map(item => item.name)], ['Configured workflows', (testingCi.workflows ?? []).map(item => item.name)], ['Shared setup', testingCi.sharedSetup], ['Gaps / unknowns', testingCi.gaps]
   ]) : empty('Repository testing / CI not inspected'));
-  guide = guide.replace('<!-- GUIDANCE_CHECKS_OVERVIEW -->', checks.length ? `<div class="guide-check-status">${checks.map(check => `<div><strong>${escape(check.title)}</strong>${badge(check.status)}</div>`).join('')}</div>` : empty('No repository check plan recorded'));
+  guide = guide.replace('<!-- GUIDANCE_CHECKS_OVERVIEW -->', () => checks.length ? `<div class="guide-check-status">${checks.map(check => `<div><strong>${escape(check.title)}</strong>${badge(check.status)}</div>`).join('')}</div>` : empty('No repository check plan recorded'));
   const stylesheet = offline ? '' : `<link rel="stylesheet" href="${cdn}" referrerpolicy="no-referrer">`;
   const sections = [['layout', 'Structure'], ['patterns', 'Components'], ['testing-ci', 'Testing & CI'], ['context', 'Reading plan'], ['glossary', 'Glossary'], ['decisions', 'Decisions'], ['guidance-checks', 'Guidance checks'], ...(tasks.length ? [['walkthroughs', 'Task routes']] : [])];
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'${offline ? '' : ' https://cdn.jsdelivr.net'}; script-src 'sha256-${scriptHash}'; img-src data:; base-uri 'none'; form-action 'none'">

@@ -2,36 +2,22 @@
 
 ## What it does
 
-Offers an optional Matt Pocock-based retrospective before merge, then performs final verification, authorized integration and safe cleanup. Accepted retrospectives use primary session evidence and available ledger measurements to propose improvements. Agent-facing documentation follows our optimize-for-agents process.
-
-Task-driver enters it automatically after completed required code review and explains the potential benefits: fewer repeated investigations or avoidable review repairs, better guidance/checks/tools, and measured efficiency experiments. The user chooses whether to run the analysis. If declined, it proceeds to closure with the same verification and authorization requirements. A separate retrospective-only request stays analysis-only. This is an authored draft for user review, not a live-tested closing workflow or a shipped plugin skill.
+After all planned deliveries are merged and combined spec verification passes, produces one final retrospective and outcome report, then preserves evidence and cleans up safely. It uses Matt Pocock's analysis, actual session/review evidence and the ledger. Explicit analysis skips retain the factual final report and cleanup.
 
 ## When to reach for it
 
-Use it as the final task-driver step, or explicitly request a retrospective on a task/run/session. The main session owns the discussion and any authorized changes. There is no separate close-task skill.
+Task-driver enters once at the end of the whole task/epic. A standalone retrospective-only request remains analysis-only, including when the requested work is unfinished. No separate close-task skill is needed.
 
 ## Common questions
 
-**Why before merge?** Agreed improvements that fit the task can be implemented, checked and reviewed in the current branch/PR. Broader ideas can be deferred rather than expanding the task. An outstanding retrospective choice is not silently treated as a decline.
+**Why after merge?** This assesses the whole delivered piece. Guidance or code improvements discovered here are follow-up proposals; it does not rewrite merged PRs or automatically expand scope.
 
-**Does it use Matt's writing guide?** It keeps Matt's retrospective analysis, replacing his writing-for-agents step with the relevant guidance-writing and verification parts of [optimize-for-agents](../optimize-for-agents/SKILL.md). This does not automatically launch a full repository audit or another worktree. Make that dependency available when porting the skill.
+**Does it use our documentation process?** It replaces Matt's writing-for-agents dependency with the relevant layout, refinement and verification parts of [optimize-for-agents](../optimize-for-agents/SKILL.md). It does not launch another whole-repository audit by default.
 
-**Does it rewrite skills automatically?** No. Following Matt, it presents evidence-backed recommendations. Already authorized improvements can proceed through the normal implementation/check/review path. Scope, policy and consequential design decisions return to the user.
+**What does the ledger add?** Observed phase/wait time, actual runtime settings, supported usage/cost, retries and outcomes. The report discloses missing data and its cutoff, including its own in-flight work; observations are separate from explanations and efficiency experiments.
 
-**Does review completion automatically merge?** It starts this final step and the optional retrospective offer. Resolve that choice and any accepted changes before merge. Merge still needs applicable authorization, current evidence and the repository's required controls. Existing choices and authorization are honored without repeated prompts.
-
-**What does the ledger add?** Observed time, waits, usage, cost where derivable and rework can support the recommendations. Missing attribution/prices remain unknown, and early totals have a cutoff because closure may still be running. Measurement is distinct from proof that a process change caused an improvement.
-
-**What survives cleanup?** The report, spec approval evidence, progress, review/session references, run measurements and unique task artifacts. Store them outside the disposable worktree. Preserve a workspace still needed for PR feedback or an explicitly nonmerged endpoint.
-
-**Where can I read the actual instructions?** [task-retro/SKILL.md](../task-retro/SKILL.md). The [process basis](../task-retro/references/process-basis.md) distinguishes Matt's procedures from our measurement and closure integration.
+**What survives cleanup?** Approved spec history, progress, reports, review/session references, measurements and unique task files under ignored `factory/work/<task-id>/`. Never remove a workspace still needed for unmerged work or force cleanup over unique files.
 
 ## It's working if
 
-- The user chooses the retrospective before merge; a decline skips analysis while preserving required closure checks and the ledger.
-- Accepted recommendations cite observed session/review/configuration evidence and follow Matt's categories and severity ordering.
-- Approved improvements that fit the task use the current PR and refresh affected verification/review; guidance follows optimize-for-agents.
-- The report separates measurements, possible explanations, decisions and actual improvements.
-- Required reviews/checks and authorization match the revision being integrated.
-- Integration and cleanup are verified as separate outcomes, with unique files and run evidence retained.
-- The final report accurately distinguishes completed, pending and blocked states and discloses measurement coverage.
+Every planned integration and combined verification has evidence before the final retro, recommendations cite observed issues, the final report states the delivered outcome and measurement limits, and cleanup retains the history. Local tests are not proof of a completed live merge/retro loop.

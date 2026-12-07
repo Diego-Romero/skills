@@ -39,7 +39,7 @@ For review visits, link the selected procedure and its source, reviewer identity
 
 The driver never estimates tokens from prose length or asks a worker to invent its consumption. Avoid extra model calls for bookkeeping. Workers return focused reports; runtime usage is collected independently.
 
-Keep one writer for each stream: the driver owns workflow events; the recorder owns imported usage. Workers do not append to the driver's stream. The recorder will need safe creation/append behavior and ownership protection; prose instructions alone do not enforce them.
+Keep one writer for each stream: the driver owns workflow events; the recorder owns imported usage. Workers do not append to the driver's stream. The bundled recorder uses transactional SQLite creation/import and retains correction history; the driver still owns workflow event ordering.
 
 ## Time accounting
 
@@ -71,9 +71,9 @@ When only part of the usage can be priced, report the priced subtotal and unpric
 
 ## Storage and retention
 
-For the first local version, group measurements under `<main checkout>/.plans/<TASK>/runs/<RUN>/`, outside the task worktree. Retain repository equivalents when already established. Keep run records distinct from the task's `progress.md`, plan and implementation reports.
+Group measurements under `<main checkout>/factory/work/<TASK>/runs/<RUN>/`, outside the task worktree. Keep run records distinct from the task's `progress.md`, plan and implementation reports.
 
-The run bundle logically contains metadata, append-only workflow events, source usage evidence or durable references, and derived reports. Choose the encoding and exact schemas when implementing the recorder; the measurement semantics above are the contract. Keep existing historical recordings in place unless explicitly migrating them.
+The run bundle logically contains metadata, append-only workflow events, source usage evidence or durable references, and derived reports. The implemented SQLite store and versioned schema are described in [recorder operations](ledger-operations.md); the measurement semantics above remain the contract. Keep existing historical recordings in place unless explicitly migrating them.
 
 Preserve source evidence and correction history. Derived summaries can be rebuilt; they are not a second manually maintained source of measurements. Retain the run after worktree cleanup. Recording blocked and abandoned runs matters as much as recording successful ones.
 
@@ -98,4 +98,4 @@ Before calling the ledger operational, verify that:
 - Reports reconcile totals with breakdowns and disclose unassigned usage and overlapping waits.
 - Data from each supported execution environment is checked against its own runtime evidence.
 
-The existing Ventura recorder is a reference implementation to inspect, not a compatible collector by assumption. Its transcript format, cached price table and documented output-token limitations must be addressed when adapting it.
+Verify each runtime adapter against actual source records before claiming support. Imported transcript formats, price tables and token-counter limitations are not compatible by assumption.

@@ -1,57 +1,36 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-# Adapted from mattpocock/skills (MIT), https://github.com/mattpocock/skills
-#
-# Dev-only: links every skill in this repo into the local skill directories
-# used by each agent harness, so a `git pull` keeps installed skills current.
-#   - ~/.claude/skills: Claude Code
-#   - ~/.agents/skills: Codex and other Agent Skills-compatible harnesses
-# Each entry is a symlink into this repo. Re-run after adding, removing or
-# renaming a skill. It is not a supported installer for other people.
-
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
-DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
-
-names=()
-srcs=()
-while IFS= read -r -d '' skill_md; do
-  src="$(dirname "$skill_md")"
-  names+=("$(basename "$src")")
-  srcs+=("$src")
-done < <(find "$REPO" -mindepth 2 -maxdepth 2 -name SKILL.md -not -path '*/node_modules/*' -print0)
-
-if [ "${#names[@]}" -eq 0 ]; then
-  echo "no skills found at $REPO, nothing to link"
-  exit 0
-fi
-
-for DEST in "${DESTS[@]}"; do
-  # If $DEST is a symlink that resolves into this repo, writing per-skill
-  # symlinks would pollute the working copy. Stop instead.
-  if [ -L "$DEST" ]; then
-    resolved="$(readlink -f "$DEST")"
-    case "$resolved" in
-      "$REPO"|"$REPO"/*)
-        echo "error: $DEST is a symlink into this repo ($resolved)." >&2
-        echo "Remove it (rm \"$DEST\") and re-run; the script will recreate it as a real dir." >&2
-        exit 1
-        ;;
-    esac
-  fi
-
-  mkdir -p "$DEST"
-
-  for i in "${!names[@]}"; do
-    name="${names[$i]}"
-    src="${srcs[$i]}"
-    target="$DEST/$name"
-
-    if [ -e "$target" ] && [ ! -L "$target" ]; then
-      rm -rf "$target"
-    fi
-
-    ln -sfn "$src" "$target"
-    echo "linked $name -> $src ($DEST)"
-  done
-done
+# Dev-only personal links. Optional skill names select a subset; --dest may repeat for isolated checks.
+SKILLS_SOURCE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 - "$SKILLS_SOURCE_DIR" "$@" <<'PY'
+from pathlib import Path
+import sys
+repo=Path(sys.argv[1]).resolve()
+args=iter(sys.argv[2:]); destinations=[]; names=[]
+for arg in args:
+    if arg=='--dest':
+        value=next(args,None)
+        if not value: raise SystemExit('--dest requires a path')
+        destinations.append(Path(value).expanduser())
+    elif arg.startswith('-'): raise SystemExit('unknown option: '+arg)
+    else: names.append(arg)
+if not names: names=sorted(p.parent.name for p in repo.glob('*/SKILL.md'))
+if len(names)!=len(set(names)): raise SystemExit('duplicate skill selection')
+if not destinations: destinations=[Path.home()/'.claude/skills',Path.home()/'.agents/skills']
+links=[]
+for name in names:
+    source=repo/name
+    if Path(name).name!=name or not (source/'SKILL.md').is_file(): raise SystemExit('unknown skill: '+name)
+    for destination in destinations:
+        if destination.resolve().is_relative_to(repo): raise SystemExit('destination must not resolve into the source repository: '+str(destination))
+        target=destination/name
+        if target.is_symlink() and target.resolve()==source: continue
+        if target.exists() or target.is_symlink(): raise SystemExit('preserving existing skill; resolve collision before linking: '+str(target))
+        links.append((target,source))
+# Check every collision before creating any links. Never delete or overwrite a skill.
+for target,source in links:
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.symlink_to(source,target_is_directory=True)
+    print(f'linked {target.name} -> {source} ({target.parent})')
+print(f'{len(links)} links created; existing matching links preserved')
+PY

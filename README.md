@@ -33,19 +33,22 @@ Use real tasks afterward to check that the links and routes work. Optional befor
 
 Turn an architectural decision you've made into a short record of what you chose, why, and what it means for the codebase.
 
-## User-invoked
+## User-invoked local development skills
 
-### [`task-driver`](task-driver/SKILL.md) — draft
+These skills are maintained here and are not yet in the plugin shipping list. Use one personal development installation route:
 
-Drive one task from context gathering and shared understanding to an approved spec, implementation, review, retrospective and closure. Planning and implementation compose pinned Matt Pocock procedures directly, starting with the `grill-with-docs` approach; no separate task-plan or execute-task wrappers are needed. See the [draft guide](docs/task-driver.md). Code-review and the final task-retro (retro plus verification/cleanup) are authored drafts; the full lifecycle is not yet runtime-verified and the general ledger recorder is not implemented. These skills are not included in the plugin's shipping list.
+```bash
+bash scripts/link-skills.sh task-driver task-retro setup-factory optimize-for-agents record-adr
+```
 
-### [`code-review`](code-review/SKILL.md) — draft
+This creates personal symlinks for Codex and Claude without overwriting existing installations. Resolve reported collisions first. The driver resolves its sibling code-review directly from this source; leave the registered command to the consuming repository when it already owns one. In a repo without that command, code-review can also be linked explicitly. Verify actual discovery in your harness after linking.
 
-Run Matt Pocock's independent Standards/Spec baseline first, then the project's and user's configured review workflow. Keep and reuse project-provided review-branch and review-pr-comments as separate skills. Prepare complete review targets and the PR, verify and present findings, and automatically repair confirmed high/medium issues within approved scope before required follow-up checks/review. See the [review guide](docs/code-review.md). This authored draft has not been exercised against a live reviewer/PR repair loop or added to the plugin's shipping list.
+- [`setup-factory`](setup-factory/SKILL.md): agree repository context, architecture/testing pointers, review/delivery choices and ignored local records. [Guide](docs/setup-factory.md).
+- [`task-driver`](task-driver/SKILL.md): drive tasks and epics through one approved adaptive spec, same-chat sequential execution, review and authorized delivery. [Guide](docs/task-driver.md).
+- [`code-review`](code-review/SKILL.md): independent Matt Standards/Spec baseline, then the repository/user route. Preserve project branch/comment entrypoints and repair confirmed in-scope high/medium findings. [Guide](docs/code-review.md).
+- [`task-retro`](task-retro/SKILL.md): one post-all-merges retrospective, final report and safe cleanup. [Guide](docs/task-retro.md).
 
-### [`task-retro`](task-retro/SKILL.md) — draft
-
-After required review, offer an optional retrospective before merge with its potential benefits, then complete final verification, authorized integration and safe cleanup. Accepted retrospectives combine Matt's analysis, ledger evidence and our optimize-for-agents documentation process; agreed improvements can use the current PR. A decline skips analysis and continues closure. A retrospective-only request remains analysis-only. See the [guide](docs/task-retro.md). This authored draft is available for user review, not yet live-tested, installed in the project checkouts or included in the plugin's shipping list.
+Repository choices live in `factory/agent-factory.md`, the shared architecture overview in `factory/architecture.md`, and local plans/ledgers/recovery evidence in ignored `factory/work/`. Recorder/compaction checks cover supported Codex/OCR data; a complete autonomous delivery and each runtime's discovery still require live verification. Publishing later follows AGENTS.md's packaging requirements.
 
 ## Credits
 

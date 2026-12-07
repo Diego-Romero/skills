@@ -2,3 +2,6 @@ node_modules
 .claude
 .DS_Store
 scratchpad.md
+/factory/work/
+__pycache__/
+*.pyc

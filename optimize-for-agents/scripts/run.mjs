@@ -40,8 +40,8 @@ function runQuestion(cwd, root, task, model, budget) {
   const result = spawnSync('claude', [
     '--print', '--verbose', '--output-format', 'stream-json',
     // Restricted mode disables project settings and native AGENTS.md discovery.
-    // Enable project instructions while keeping this evaluation read-only.
-    '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence',
+    // Ventura requires user,project: project alone skips native AGENTS.md in observed CLIs.
+    '--setting-sources', 'user,project', '--strict-mcp-config', '--no-session-persistence',
     '--disable-slash-commands', '--settings', JSON.stringify({
       disableAllHooks: true, autoMemoryEnabled: false,
       permissions: { blockReadsOutsideWorkingDirectories: true },

@@ -28,7 +28,7 @@ Invoke it explicitly for a branch, PR or working-tree review, or let task-driver
 
 **Does it reply to reviewers or resolve threads?** Only within the selected authorized workflow. Otherwise it returns drafts. Code fixed, push succeeded, reply posted, thread resolved and human approval received are distinct states. See [PR feedback coordination](../code-review/references/pr-feedback.md).
 
-**Where is the evidence?** In the task's artifact directory, normally `.plans/<TASK>/reviews/` in the main checkout. The driver owns progress/workflow events under the [ledger contract](../task-driver/references/ledger.md). Tokens/cost for hosted or unsupported tools remain unknown when actual runtime data is unavailable.
+**Where is the evidence?** In the task's artifact directory, normally `factory/work/<TASK>/reviews/` in the main checkout. The driver owns progress/workflow events under the [ledger contract](../task-driver/references/ledger.md). Tokens/cost for hosted or unsupported tools remain unknown when actual runtime data is unavailable.
 
 **What changed from Matt?** Reviewer routing, complete-target/PR preparation, authorization, findings triage, repair orchestration and measurements are our integration layer. The [process basis](../code-review/references/process-basis.md) identifies the adaptations and source hashes.
 
