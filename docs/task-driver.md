@@ -12,6 +12,8 @@ Invoke task-driver explicitly for work you want driven to an agreed endpoint. It
 
 ## Common questions
 
+**How is it activated?** Select task-driver explicitly, or deliberately delegate it from another invoked skill. The skill reads `<repository-root>/factory/agent-factory.md` by fixed path. No root instruction hook is required, and other sessions retain the ordinary project workflow. A scoped helper invocation selects only that stage.
+
 **Where is setup?** Read the target repository's `factory/agent-factory.md`, root/scoped instructions and relevant owning guides. Use [setup-factory](setup-factory.md) for missing operating choices rather than repeating setup each task. Shared architecture lives in `factory/architecture.md`; detailed patterns remain near their code.
 
 **What does approval do?** Approval of the concrete spec and test seams immediately starts implementation in scope. Merge requires applicable standing authority and actual review/CI/forge controls; spec approval alone does not grant it.

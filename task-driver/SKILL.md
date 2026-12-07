@@ -9,7 +9,7 @@ metadata:
 
 <!-- Adapted from mattpocock/skills (MIT), revision 5863806dd4e15c63174bee4e7515a4256792ecfa. Local coordination changes are documented in references/process-basis.md. -->
 
-Drive the requested task or epic to an agreed outcome through one task-driver entry point. Start only on an explicit request from the user or another skill. Execute planned logical slices sequentially in the same chat, saving durable checkpoints and preserving automatic continuation through [work breakdown and sequential execution](references/work-breakdown.md). Larger scope alone does not trigger implementation subagents or new sessions. No separate epic-driver skill is needed.
+Drive the requested task or epic to an agreed outcome through one task-driver entry point. Activate only when the user selects task-driver or another explicitly invoked skill deliberately delegates this workflow. Working in a repository, discovering its Factory folder or receiving a generic coding request does not activate it. Apply this lifecycle only to the selected run and its scoped handoffs; other agents keep their ordinary project workflow. Execute planned logical slices sequentially in the same chat, saving durable checkpoints and preserving automatic continuation through [work breakdown and sequential execution](references/work-breakdown.md). Larger scope alone does not trigger implementation subagents or new sessions. No separate epic-driver skill is needed.
 
 When invoked as a delegated worker, read that reference and the assigned handoff first. Reuse the exact approved spec and setup, perform only the assigned slice, and return evidence to the coordinator. Do not restart whole-request planning, recursively delegate the whole spec, or enter whole-request retro/closure.
 
@@ -23,7 +23,7 @@ The bundled sources are reference files, not installed slash commands. Within th
 
 ## Establish the task and repository context
 
-Read `factory/agent-factory.md` in the target repository when present, following the root AGENTS.md pointer. It owns the repository's selected context, architecture, test, review, tracker, delivery and human-checkpoint choices; detailed procedures stay in its linked guides. Honor its adoption status: a draft does not grant proposed authority or replace active requirements. Retain its path/content snapshot and the effective run policy in progress. If absent, use the existing preflight discovery without inventing a Factory policy or blocking otherwise authorized work.
+After activation, resolve the target repository root and read `<repository-root>/factory/agent-factory.md` directly when present. Do not depend on, add or require a root AGENTS.md link to activate or discover it. It owns the repository's selected context, architecture, test, review, tracker, delivery and human-checkpoint choices; detailed procedures stay in its linked guides. Honor its adoption status: a draft does not grant proposed authority or replace active requirements. Retain its path/content snapshot and the effective run policy in progress. If absent, use the existing preflight discovery without inventing a Factory policy or blocking otherwise authorized work.
 
 Accept a task or epic reference, an existing spec, or work described by the caller. Read the root `AGENTS.md`, relevant scoped instructions and the README before asking for information the repository already provides.
 
@@ -33,7 +33,7 @@ Resolve [delivery policy](references/delivery-policy.md) at kickoff: agree the s
 
 Keep this setup work to identifying the task, workspace and relevant repository pointers. Investigate task-specific evidence during the discussion below; do not prepare a separate context dossier before it starts. Resolve the repository's tracker, label and document conventions here rather than assuming Matt's setup command is installed.
 
-Encourage durable pointers in root `AGENTS.md` when useful setup information is missing. Keep detailed procedures in their owning documents and link to them. An incomplete setup guide does not by itself block unrelated work. Obtain agreement before changing shared repository guidance.
+Keep Factory-specific setup and lifecycle instructions in `factory/agent-factory.md` and its owning guides. Root/scoped AGENTS.md retain generally applicable project instructions; do not turn this opt-in workflow into their default. An incomplete setup guide does not by itself block unrelated work. Obtain agreement before changing shared repository guidance.
 
 Use the full lifecycle by default. Honor explicit requests to skip a phase, such as review or retro, and record the skip and its effect on completion evidence. A skipped phase cannot satisfy required checks or protections. Keep an existing approved spec when it remains applicable rather than asking for it again.
 

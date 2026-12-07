@@ -1,10 +1,10 @@
 # Project setup and preflight
 
-Run this at the start of a task or when resuming it. Read existing task progress and the repository's setup pointers before asking the user to configure anything. Treat the linked project policies and current user choices as the setup contract.
+Run this only after task-driver is explicitly invoked, or when resuming that already activated run. Read existing task progress and the repository's setup pointers before asking the user to configure anything. Treat the linked project policies and current user choices as the setup contract.
 
 ## Resolve the project profile
 
-Read `factory/agent-factory.md` when present, alongside root and scoped `AGENTS.md` instructions. It records repository operating choices, not portable tool/model defaults; a draft records proposals, not new permissions. Keep task-local plans and measurements under the ignored `<main checkout>/factory/work/<TASK>/` root, separate from shared policy.
+Resolve the target repository root and read its `factory/agent-factory.md` directly when present, alongside the generally applicable root/scoped instructions. The file existing, being linked or being discovered is not workflow activation. It records repository operating choices, not portable tool/model defaults; a draft records proposals, not new permissions. Keep task-local plans and measurements under the ignored `<main checkout>/factory/work/<TASK>/` root, separate from shared policy.
 
 Find the documented sources for:
 
@@ -18,7 +18,7 @@ Read the actual policies behind those pointers. Do not ask the user to restate a
 
 ## Complete missing repository setup with the user
 
-When the project profile is absent or inconsistent, inspect the existing guides and configuration first. For authorized repository setup, follow the sibling [setup-factory skill](../../setup-factory/SKILL.md); reuse a complete Factory file instead of running setup on every task. Present the discovered choices, unresolved decisions and access gaps to the maintainer; agree only what is missing. Capture agreed shared conventions in the repository's setup guide and put a direct task-start pointer in root AGENTS.md, following its layout and size rules. Keep account credentials and personal settings in their existing local homes.
+When the project profile is absent or inconsistent, inspect the existing guides and configuration first. For authorized repository setup, follow the sibling [setup-factory skill](../../setup-factory/SKILL.md); reuse a complete Factory file instead of running setup on every task. Present the discovered choices, unresolved decisions and access gaps to the maintainer; agree only what is missing. Capture agreed Factory choices under `factory/agent-factory.md` and its linked Factory guides. Preserve ordinary project setup/workflow/review instructions for sessions that did not select Factory; do not add a mandatory task-start pointer to root AGENTS.md. Keep account credentials and personal settings in their existing local homes.
 
 An existing complete profile needs no new setup interview. Resolve conflicting permission statements through their owning policy and applicable user authorization; do not silently expand access. A profile is configured when its choices are recorded, and access is verified only when the relevant read-only operation succeeds.
 

@@ -6,7 +6,7 @@ Status: selected skill-owned workflow for the next pilot. Resolve repository ove
 
 Agree the spec, initial execution breakdown and delivery authority once. Task-driver then owns implementation, verification, PR management, selected reviewer requests, accepted repairs and authorized integration through the whole task or epic. Human review of the delivered piece and process happens afterwards. Automated and required code reviews still run before integration.
 
-Use the user's task-specific scope and instructions, the repository's actual delivery/review requirements and this skill's defaults to resolve the effective policy. Record the sources and any material conflict. A repository can replace these defaults through an AGENTS.md pointer to its owning workflow/setup guide; no new configuration format is required. Respect the forge's enforced approval and branch controls.
+Use the user's task-specific scope and instructions, the repository's actual delivery/review requirements and this skill's defaults to resolve the effective policy. Record the sources and any material conflict. For an activated Factory run, resolve its repository choices directly from `factory/agent-factory.md` and the owning guides it selects; no root activation hook or new configuration format is required. Generally applicable project instructions remain binding, without making Factory the ordinary workflow. Respect the forge's enforced approval and branch controls.
 
 ## Defaults
 
