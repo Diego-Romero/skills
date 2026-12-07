@@ -18,6 +18,8 @@ Invoke it explicitly for a branch, PR or working-tree review, or let task-driver
 
 **Does it run Matt and the project review?** Yes, in that order. The two stages are intentional. Run the selected project/user workflow after the baseline, not every available tool. If no additional workflow exists, Matt's review is sufficient. Avoid duplicate invocations within a stage, and retain each stage's actual coverage.
 
+**Can a trivial diff skip required OCR?** No. A required reviewer stays in the selected route regardless of diff size. Setup-only scope leaves execution pending; an exception needs explicit user authorization and must be permitted by the owning project policy.
+
 **Does it select a different model automatically?** No. Prefer a configured independent reviewer model/environment and record what actually ran. Fresh context and model diversity are different properties; unavailable or unobservable diversity is disclosed.
 
 **Why commit before review?** Matt and many local tools review committed revisions. Create a reviewable local task commit for the baseline, handle its accepted findings, then push/create or reuse the PR for the project review. A local review-only request can use a complete immutable patch instead. Neither path authorizes merge.

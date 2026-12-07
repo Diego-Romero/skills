@@ -28,6 +28,14 @@ Discover the relevant tools supported by the current harness. Use the first usef
 
 Distinguish ready, unavailable, authentication-required, unverified and not-needed. Report the observed result; configuration alone is not proof of access. Try documented, authorized fallbacks before asking for pasted material. Do not install tools, change accounts/settings or broaden permissions without applicable authorization. Ask only for a missing decision or access step that affects the next action, while continuing independent work.
 
+## Check record access and preview capability
+
+Resolve the stable main-checkout work root before writing a spec, progress or ledger. When those writes are authorized, verify access with a small reversible write in that ignored root, using a unique temporary file and removing only that probe. Access to a task worktree does not establish access to the main checkout's records.
+
+If the write is denied, report the exact blocked path and obtain a narrow directory grant through the runner. Headless runs need that grant before launch; repeated denied attempts do not establish access. Keep authorized read-only planning moving, but do not relocate canonical records into a disposable worktree. A draft returned in chat remains unpersisted until it is saved at the agreed root.
+
+File access and command permissions are separate. Verify only the repository/base lookups and preview-opening action needed for the requested endpoint; use individual read-only commands when the harness restricts compound commands. If a preview can be saved but the runner cannot open a browser, return its path and record opening as unavailable or unverified. A saved file is neither a verified browser opening nor spec approval. Retain these access results in setup state for resume.
+
 ## Retain the setup and reuse it
 
 Keep a short Setup section in [task progress](progress.md): policy source paths, chosen access/review route, relevant workspace/harness identity, verification evidence and unresolved gaps. Keep credentials out; leave unobservable metadata unknown rather than asking the user merely to fill the record. Reuse this state on resume; recheck a connection when its session/account changes or it fails, and reread policies when their relevant content changes. A new conversation does not erase prior choices or authorization.
