@@ -26,6 +26,8 @@ Invoke task-driver explicitly for work you want driven to an agreed endpoint. It
 
 **Where are records?** Keep spec/plans, progress, reviews and `runs/<run-id>/` under the main checkout's ignored `factory/work/<task-id>/`. Shared Factory policy and architecture remain committed. Preserve the same work root/run from worktrees and resumed chats, and leave historical bundles at their recorded paths unless explicitly migrating them.
 
+**What does a headless runner need?** Grant writes to the resolved main checkout's `factory/work/` root before launch; access to the task worktree alone may not cover it. Create that ignored directory during authorized setup if needed, then pass Claude Code `--add-dir /absolute/main-checkout/factory/work`. File access does not grant command permissions: also allow the needed read-only Git lookups and the preview-opening action when supported. If access is denied, report the blocked path and retain the canonical record location. A runner without browser access can return a saved HTML preview link, with opening explicitly unverified. See [preflight](../task-driver/references/project-setup.md#check-record-access-and-preview-capability).
+
 **What is measured?** The transactional recorder supports modern Codex requests and OCR aggregates, with deduplicated imports, phase/wait intervals and explicit coverage. Missing counters/prices and unsupported sources stay unknown; wall time is not active reasoning. See [ledger](../task-driver/references/ledger.md) and [recorder operations](../task-driver/references/ledger-operations.md).
 
 ## It's working if

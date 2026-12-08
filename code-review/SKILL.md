@@ -21,6 +21,8 @@ Read the target repository's `factory/agent-factory.md` when present and its sel
 
 Record the selected additional procedure and its source. Discover it early, but run it after Matt's baseline. Apply the user's current preferences within binding project controls; surface conflicting or stale guidance when it affects the route or a completion requirement. Required human approval and CI remain separate from automated review. If an additional required route is unavailable, report the blocker rather than silently treating the baseline as its replacement.
 
+Keep a configured required reviewer in the selected route even for a trivial diff; size alone does not waive OCR or make it optional again. A setup-only request defers execution and leaves that review pending. Record an exception only when the user explicitly authorizes it and the owning project policy permits it; otherwise complete the required route before reporting review complete.
+
 Prefer an independent reviewer with the configured model/environment different from the code/spec author's when available. Use user-selected settings; do not hardcode a provider/model or automatically escalate. Fresh context does not establish model diversity. Record the actual identities when observable and disclose missing diversity; ask for a choice when a required preference cannot be met. Otherwise the baseline can use fresh-context reviewers under existing settings.
 
 ## Preserve branch review and PR feedback as separate skills
